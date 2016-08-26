@@ -4,9 +4,10 @@
 ***
 使用map去重后数据会乱序的问题：
 场景： 在取出数据库中的值后，通过其中的某个字段进行去重，不使用group by，要在服务端进行去重。
-1. 首先构造map，以要排序的值为key,取出的raw为value
-2. 构造数组对map的key进行排序,sort
-3. 以数组中值的顺序,取出map中的值排序
+>1. 首先构造map，以要排序的值为key,取出的raw为value
+>2. 构造数组对map的key进行排序,sort
+>3. 以数组中值的顺序,取出map中的值排序
+
 ```
 myMap := map[string]myStruct{}
 for sqlRows.Next() {
